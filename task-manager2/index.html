@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-manager</title>
+</head>
+<body>
+    <header>
+            <img src="assets/tasks.jpeg" width="150" height="15~0">
+        <h1>Taskora</h1>
+        
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#mytask">My Taks</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            
+            <section>
+                    <h2>Dashboard Overview</h2>
+                    <p>Welcome to Taskora!</p>
+                <ul>
+                    <li>Total Tasks: 15</li>
+                    <li>Completed Tasks: 7</li>
+                    <li>Pending Tasks: 5</li>
+                    <li>Overdue Tasks: 3</li>
+                </ul>
+            </section>
+            
+
+            <section>
+                <form>
+                <label for="task">Task title: </label>
+                <input type="text" id="task" name="Task title" required ><br><br>
+
+                <label for="description">Description:</label><br><br>
+                <textarea rows="10" cols="50" 
+                style="resize: none;" 
+                id="description" 
+                placeholder="Describe your task" 
+                name="description">
+
+                </textarea><br><br>
+
+                <label for="due-date">Due Date:</label>
+                <input type="date" id="due-date" name="due-date" required>
+
+                <label for="priority">Priority:</label>
+                <select id="priority" name="priority">
+                    <option value="">Select Priority</option>
+                    <option value="low-priority">Low</option>
+                    <option value="medium-priority">Medium</option>
+                    <option value="high-priority">High</option>
+
+                </select>
+                <label for="category">Category:</label>
+                <select id="category" name="category">
+                    <option value="">Select category</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Education">Education</option>
+                    <option value="Work">Work</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+                <label for="status">Status:</label>
+                <select id="status" name="status">
+                    <option value="">Current Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <br>
+                <input type="checkbox" id="remainder" name="remainder">
+                <label for="remainder">Set remainder</label>
+
+                <button type="submit">Create Task</button>
+                
+            </form>
+            </section>
+
+            
+        </section>
+
+        <section id="mytask">
+            <h2>My Tasks</h2>
+
+            <form>
+                <label for="task-search">Tasks:</label>
+                <input type="text" id="task-search" placeholder="search by task name" name="task-search">
+                <label for="filter-date">Date:</label>
+                <input type="date" id="filter-date">
+
+                <label>Priority:</label>
+                <select>
+                    <option value="">All</option>
+                    <option value="low-priority">Low</option>
+                    <option value="medium-priority">Medium</option>
+                    <option value="high-priority">High</option>
+
+                </select>
+                <label for="category-filter">Category:</label>
+                <select id="category-filter" name="Catergory">
+                    
+                    <option value="">All categories</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Education">Education</option>
+                    <option value="Work">Work</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+                <label for="status-filter">Status:</label>
+                <select id="status-filter">
+                    <option value="">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button type="submit">Filter</button>
+            </form>
+
+            <table border="1">
+                <caption> My task list</caption>
+                <tr>
+                    <th>Task title</th>
+                    <th>Description</th>
+                    <th>Due date</th>
+                    <th>Priority</th>
+                    <th>Category</th>
+                    <th>Current status</th>
+                    <th>completion</th>
+                    <th colspan="2">Actions</th>
+                </tr>
+                <tr>
+                    <td>study HTML</td>
+                    <td>finish taskmanager.</td>
+                    <td>11-12-2026</td>
+                    <td>high</td>
+                    <td>educational</td>
+                    <td>pending</td>
+                    <td>
+                        <input type="checkbox" id="complete-study" name="complete-study">
+                <label for="complete-study">Completed</label>
+                    </td>
+                    <td><button>Edit</button></td>
+                    <td><button>Delete</button></td>
+                </tr>
+
+                 <tr>
+                    <td>study javascript</td>
+                    <td>practice arrays.</td>
+                    <td>15-12-2026</td>
+                    <td>high</td>
+                    <td>educational</td>
+                    <td>in progress
+                    </td>
+                    <td>
+                        <input type="checkbox" id="complete-study" name="complete-study">
+                <label for="complete-study">Completed</label>
+                    </td>
+                    <td><button>Edit</button></td>
+                    <td><button>Delete</button></td>
+                </tr>
+
+                 <tr>
+                    <td>Exercise</td>
+                    <td>Walk for 30 minutes.</td>
+                    <td>11-12-2026</td>
+                    <td>high</td>
+                    <td>Health</td>
+                    <td>completed</td>
+                    <td>
+                        <input type="checkbox" id="complete-study" name="complete-study">
+                <label for="complete-study">Completed</label>
+                    </td>
+                    <td><button>Edit</button></td>
+                    <td><button>Delete</button></td>
+                </tr>
+
+                 <tr>
+                    <td>read book</td>
+                    <td>read books.</td>
+                    <td>20-12-2026</td>
+                    <td>low</td>
+                    <td>personal</td>
+                    <td>pending</td>
+                    <td>
+                        <input type="checkbox" id="complete-study" name="complete-study">
+                <label for="complete-study">Completed</label>
+                    </td>
+                    <td><button>Edit</button></td>
+                    <td><button>Delete</button></td>
+                </tr>
+
+                 <tr>
+                    <td>prepare teaching materials.</td>
+                    <td>Prepare HTML exercises.</td>
+                    <td>12-12-2026</td>
+                    <td>Medium</td>
+                    <td>work</td>
+                    <td>in progress</td>
+                    <td>
+                        <input type="checkbox" id="complete-study" name="complete-study">
+                <label for="complete-study">Completed</label>
+                    </td>
+                    <td><button>Edit</button></td>
+                    <td><button>Delete</button></td>
+                </tr>
+            </table>
+        </section>
+        <section id="categories">
+            <h2>Task Categories</h2>
+            <article>
+                <h3>Personal</h3>
+                <p>Daily activities and Personal responsiblities.</p>
+                <p>example:Reading books</p>
+            </article>
+            <article>
+                <h3>Education</h3>
+                <p>Assignments,studying and academic activities.</p>
+                <p>example:completing assignments.</p>
+            </article>
+            <article>
+                <h3>Work</h3>
+                <p>professional tasks and work related.</p>
+                <p>example:preparing reports.</p>
+            </article>
+            <article>
+                <h3>Health</h3>
+                <p>fitness,exercise</p>
+                <p>example:walking</p>
+            </article>
+            <article>
+                <h3>Other</h3>
+                <p>Activities that do not belong to other categories.</p>
+                <p>example:events</p>
+            </article>
+        </section>
+
+        <section id="about">
+            <h2>About Taskora</h2>
+            <p>Taskora is a personal task management application designed to help users organize their daily activities,responsiblities and track progress.</p>
+        </section>
+    </main>
+    <footer>
+        <hr>
+        <h2>Taskora</h2>
+        <p>Developed by Tesnim Abdella Ahmed</p>
+        <p>
+            Github:
+            <a href="https://github.com/tetu-jpg">tetu-jpg</a></p>
+            <a>
+                Contact:
+                <a href="mailto:tesnimabdella52@gmail.com">send email</a>
+            </a>
+             <p>Copyright &copy 2026 Taskora, All rights reserved.</p>
+             <p>Terms Policy</p>
+    </footer>
+</body>
+</html>
