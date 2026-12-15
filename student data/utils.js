@@ -37,8 +37,8 @@ const averageScore=(students)=>{
 }
 
 
-const searchByName=(students,query)=>{
-    return students.filter(student => student.name.toLowerCase().includes(query.toLowerCase()))
+const searchByName=(students,names)=>{
+    return students.filter(student => student.name.toLowerCase().includes(names.toLowerCase()))
 
 }
 const getSummary=(student)=>{
