@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+        <a href="#dashboard" class="brand">
+            <img src="assets/tasks.jpeg" width="150" height="150">
+            <span class="brand-name">Taskora</span>
+        </a>
+            
+        </div>
+        
+        <nav>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#mytask" class="nav-link">My Taks</a>
+            <a href="#categories" class="nav-link">Categories</a>
+            <a href="#about" class="nav-link">About</a>
+        </nav>
+
+    </header>
+    <main class="page-container">
+        <section id="dashboard" class="dashboard-section">
+            <div class="section-banner">
+                <h2>Dashboard Overview</h2>
+                    <p>Welcome to Taskora!</p>
+            </div>
+         
+                <ul class="stats-grid">
+                    <li class="stat-grid stat-card--accent">
+                        <span class="number">15</span>
+                        <span class="labels">Total Tasks</span>
+                    </li>
+                    <li class="stat-card">
+                        <span class="number">7</span>
+                        <span class="labels">Completed Tasks</span>
+                    </li>
+                    <li class="stat-card">
+                        <span class="number">5</span>
+                        <span class="labels">Pending Tasks</span>
+                    </li>
+                    <li class="stat-card">
+                        <span class="number">3</span>
+                        <span class="labels">Overdue Tasks</span>
+                    </li>
+                </ul>
+            <div class="workspace-grid">
+                <div class="card new-task-section">
+                    <h2 id="new-task-heading" class="card-title">New task</h2>
+                    <form class="task-form">
+                        <div class="form-group">
+                            <label for="task">Task title: </label>
+                <input type="text" id="task" name="Task title" required ><br><br>
+
+                        </div>
+                
+                <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Describe your task"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="due-date">Due date</label>
+                            <input type="date" id="due-date" name="due_date" required>
+                        </div>
+                    <div class="form-group">
+                            <label for="priority">Priority</label>
+                            <select id="priority" name="priority">
+                                <option value="">Select</option>
+                                <option value="low-priority">Low</option>
+                                <option value="medium-priority">Medium</option>
+                                <option value="high-priority">High</option>
+                            </select>
+                        </div>
+                </div>
+
+                <div class="form-row">
+                        
+                    <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="">Select</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Education">Education</option>
+                                <option value="Work">Work</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                </div>
+                <div class="form-row">
+                    
+                    <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="">Select</option>
+                                <option value="pending">Pending</option>
+                                <option value="medium-priority">Medium</option>
+                                <option value="high-priority">High</option>
+                            </select>
+                        </div>
+                </div>
+
+                <div class="form-checkbox">
+                        <input type="checkbox" id="remainder" name="remainder">
+                        <label for="remainder">Set reminder</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Create Task</button>
+                
+            </form>
+            
+                </div class="task-side-showcase" >
+                    <div class="showcase-frame">
+                        <span class="showcase-tag">Taskora Workflow</span>
+                        <img src="assets/tasks.jpeg" alt="Task planning illustration for Taskora" class="showcase-image">
+                        <div class="showcase-caption">
+                            <h3>Small steps, clear momentum</h3>
+                            <p>Break big goals into focused tasks, pick a priority, and check them off one by one.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+                
+
+            
+        </section>
+
+        <section id="mytask" class="tasks-section" id="mytask">
+            <h2 id="mytask-heading" class="section-heading">My Tasks</h2>
+
+            <form class="filter-bar">
+                <label for="task-search">Tasks:</label>
+                <input type="text" id="task-search" placeholder="search by task name" name="task-search">
+                <label for="filter-date">Date:</label>
+                <input type="date" id="filter-date">
+
+                
+                <select id="priority-filter" name="priority-filter">
+                    <option value="">All</option>
+                    <option value="low-priority">Low</option>
+                    <option value="medium-priority">Medium</option>
+                    <option value="high-priority">High</option>
+
+                </select>
+                
+                <select id="category-filter" name="category-filter">
+                    
+                    <option value="">All categories</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Education">Education</option>
+                    <option value="Work">Work</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+                
+                <select id="status-filter" name="status-filter">
+                    <option value="">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button type="submit" class="btn btn-lime">Filter</button>
+            </form>
+
+            <div class="wrapper">
+                <table class="task-table">
+                    <caption>Your active &amp; upcoming tasks</caption>
+                    <thead>
+                        <tr>
+                            <th>Task title</th>
+                            <th>Description</th>
+                            <th>Due date</th>
+                            <th>Priority</th>
+                            <th>Category</th>
+                            <th>Current status</th>
+                            <th>Completion</th>
+                            <th colspan="2">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="priority-high status-overdue">
+                            <td class="task-title">study HTML</td>
+                            <td class="task-desc">finish taskmanager.</td>
+                            <td class="task-date">11-12-2026</td>
+                            <td><span class="pill pill-high">High</span></td>
+                            <td><span class="pill pill-cat">Educational</span></td>
+                            <td><span class="pill pill-overdue">Pending · Overdue</span></td>
+                            <td>
+                                <label for="complete-1" class="check-pill">
+                                    <input type="checkbox" id="complete-1" name="complete-1">
+                                    <span>Completed</span>
+                                </label>
+                            </td>
+                            <td><button type="button" class="action-btn edit-btn">Edit</button></td>
+                            <td><button type="button" class="action-btn delete-btn">Delete</button></td>
+                        </tr>
+
+                        <tr class="priority-high status-progress">
+                            <td class="task-title">study javascript</td>
+                            <td class="task-desc">practice arrays.</td>
+                            <td class="task-date">15-12-2026</td>
+                            <td><span class="pill pill-high">High</span></td>
+                            <td><span class="pill pill-cat">Educational</span></td>
+                            <td><span class="pill pill-progress">In Progress</span></td>
+                            <td>
+                                <label for="complete-2" class="check-pill">
+                                    <input type="checkbox" id="complete-2" name="complete-2">
+                                    <span>Completed</span>
+                                </label>
+                            </td>
+                            <td><button type="button" class="action-btn edit-btn">Edit</button></td>
+                            <td><button type="button" class="action-btn delete-btn">Delete</button></td>
+                        </tr>
+
+                        <tr class="priority-high status-done">
+                            <td class="task-title">Exercise</td>
+                            <td class="task-desc">Walk for 30 minutes.</td>
+                            <td class="task-date">11-12-2026</td>
+                            <td><span class="pill pill-high">High</span></td>
+                            <td><span class="pill pill-cat">Health</span></td>
+                            <td><span class="pill pill-done">Completed</span></td>
+                            <td>
+                                <label for="complete-3" class="check-pill">
+                                    <input type="checkbox" id="complete-3" name="complete-3" checked>
+                                    <span>Completed</span>
+                                </label>
+                            </td>
+                            <td><button type="button" class="action-btn edit-btn">Edit</button></td>
+                            <td><button type="button" class="action-btn delete-btn">Delete</button></td>
+                        </tr>
+
+                        <tr class="priority-low status-pending">
+                            <td class="task-title">read book</td>
+                            <td class="task-desc">read books.</td>
+                            <td class="task-date">20-12-2026</td>
+                            <td><span class="pill pill-low">Low</span></td>
+                            <td><span class="pill pill-cat">Personal</span></td>
+                            <td><span class="pill pill-pending">Pending</span></td>
+                            <td>
+                                <label for="complete-4" class="check-pill">
+                                    <input type="checkbox" id="complete-4" name="complete-4">
+                                    <span>Completed</span>
+                                </label>
+                            </td>
+                            <td><button type="button" class="action-btn edit-btn">Edit</button></td>
+                            <td><button type="button" class="action-btn delete-btn">Delete</button></td>
+                        </tr>
+
+                        <tr class="priority-medium status-progress">
+                            <td class="task-title">prepare teaching materials.</td>
+                            <td class="task-desc">Prepare HTML exercises.</td>
+                            <td class="task-date">12-12-2026</td>
+                            <td><span class="pill pill-medium">Medium</span></td>
+                            <td><span class="pill pill-cat">Work</span></td>
+                            <td><span class="pill pill-progress">In Progress</span></td>
+                            <td>
+                                <label for="complete-5" class="check-pill">
+                                    <input type="checkbox" id="complete-5" name="complete-5">
+                                    <span>Completed</span>
+                                </label>
+                            </td>
+                            <td><button type="button" class="action-btn edit-btn">Edit</button></td>
+                            <td><button type="button" class="action-btn delete-btn">Delete</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+            <section id="categories" class="categories-section">
+            <h2 id="categories-heading" class="section-heading">Task Categories</h2>
+            <article class="category-card personal">
+                <h3>Personal</h3>
+                <p>Daily activities and Personal responsiblities.</p>
+                <p class="category-example">example:Reading books</p>
+            </article>
+            <article class="category-card education">
+                <h3>Education</h3>
+                <p>Assignments,studying and academic activities.</p>
+                <p>example:completing assignments.</p>
+            </article>
+            <article class="category-card work">
+                <h3>Work</h3>
+                <p>professional tasks and work related.</p>
+                <p class="category-example">example:preparing reports.</p>
+            </article>
+            <article class="category-card health">
+                <h3>Health</h3>
+                <p>fitness,exercise</p>
+                <p class="category-example">example:walking</p>
+            </article>
+            <article class="category-card other">
+                <h3>Other</h3>
+                <p>Activities that do not belong to other categories.</p>
+                <p class="category-example">example:events</p>
+            </article>
+        </section>
+
+       
+       <section id="about" class="about-section">
+            <div class="about-box">
+                <div class="about-header">
+                    <span class="about-badge">Why Taskora?</span>
+                    <h2 id="about-heading">About Taskora</h2>
+                    <p class="about-lead">Taskora is a personal task management application designed to help users organize their daily activities, responsibilities, and track progress.</p>
+                </div>
+
+                <div class="about-highlights">
+                    <div class="about-pillar">
+                        <strong>Structured Focus</strong>
+                        <span>Separate daily tasks, study goals, and personal routines without clutter.</span>
+                    </div>
+                    <div class="about-pillar">
+                        <strong>Clear Priorities</strong>
+                        <span>Spot high-priority and overdue items at a glance so nothing slips.</span>
+                    </div>
+                    <div class="about-pillar">
+                        <strong>Steady Momentum</strong>
+                        <span>Check off progress day by day and build consistent habits.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="inner-footer">
+            <div class="footer-brand">
+                <h2>Taskora</h2>
+        <p>Developed by Tesnim Abdella Ahmed</p>
+            </div>
+            <div class="footer-links">
+                <p>
+            Github:
+            <a href="https://github.com/tetu-jpg">tetu-jpg</a></p>
+            <a>
+                Contact:
+                <a href="mailto:tesnimabdella52@gmail.com">send email</a>
+            </a>
+            </div>
+        </div>
+            <div class="meta">
+                 <p>Copyright &copy 2026 Taskora, All rights reserved.</p>
+             <p>Terms Policy</p>
+            </div>
+            
+    </footer>
+</body>
+</html>
